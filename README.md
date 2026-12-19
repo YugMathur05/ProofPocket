@@ -1,99 +1,125 @@
-# ProofPocket – Digital Asset Handover & Verification System
+# ProofPocket – Asset Operations & Handover Management System
 
-ProofPocket is a MERN-stack web application designed to manage organizational assets, streamline employee handovers, and maintain verifiable digital records of asset transactions.
+ProofPocket is a full-stack asset management platform designed to help organizations manage company assets, track assignments, and maintain a transparent record of asset handovers.
 
-It provides a centralized platform where organizations can manage assets, assign them to employees, record handover confirmations, upload supporting evidence, verify asset records through QR codes, and resolve disputes.
+It provides a centralized workspace where administrators can manage assets and employees, initiate handovers, verify evidence integrity, and monitor asset operations through an interactive dashboard.
 
-## 🚀 Key Features
+## 🌐 Live Demo
+
+- **Frontend:** https://proof-pocket-khaki.vercel.app
+- **Backend API:** https://proofpocket-api.onrender.com
+
+> Note: The backend is hosted on Render's free tier, so the first request after inactivity may take some time to respond.
+
+## 📸 Screenshots
+
+### Registration & Organization
+
+![Registration Page](screenshots/01-registration-page.png)
+
+### Organization Members
+
+![Organization Members](screenshots/04-organization-members.png)
+
+### Handover Management
+
+![Handover Management](screenshots/05-handover-management.png)
+
+### QR Code Verification
+
+![Handover QR Verification](screenshots/06-handover-qr-verification.png)
+
+### Evidence Upload & Integrity Verification
+
+![Handover Evidence Upload](screenshots/08-handover-evidence-upload.png)
+
+### Employee Notifications
+
+![Employee Notifications](screenshots/11-employee-notifications.png)
+
+### Employee Handover History
+
+![Employee Handover History](screenshots/12-employee-handover-history.png)
+
+### Asset Registry
+
+![Admin Asset Registry](screenshots/13-admin-asset-registry.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/14-admin-dashboard-final-overview.png)
+
+## ✨ Key Features
 
 ### 1. Authentication & Authorization
-- User registration and login.
-- JWT-based authentication using HTTP-only cookies.
+- Secure user registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication with HTTP-only cookies.
 - Role-based access control.
-- Password hashing.
-- Forgot password and secure password reset through email.
 - CSRF protection.
+- Password reset functionality.
 
 ### 2. Organization Management
-- Organization-based user management.
-- Role-based organizational access.
-- Employee and administrator management.
-- Organization-level data isolation.
+- Create and manage an organization workspace.
+- Manage organization members.
+- Support for administrator and employee roles.
+- Organization-level data separation.
 
 ### 3. Asset Management
-- Create and manage organizational assets.
+- Register and manage company assets.
 - Assign unique asset codes.
-- Track asset details and assignment status.
-- Manage asset ownership and lifecycle.
+- Track asset categories and conditions.
+- Monitor asset availability and assignment status.
+- Maintain a centralized asset registry.
 
-### 4. Digital Handover Management
-- Initiate asset handover requests.
-- Employee acceptance and rejection.
-- Record handover status and history.
-- Manage asset returns and inspections.
-- Support asset transfers between employees.
+### 4. Handover Management
+- Create asset handover requests.
+- Assign assets to employees.
+- Track pending, completed, and rejected handovers.
+- Confirm asset handovers.
+- Initiate asset return workflows.
 
-### 5. Digital Evidence & Integrity Verification
-- Upload supporting image evidence.
-- Cloudinary-based file storage.
-- SHA-256 hashing for evidence integrity verification.
-- Verify uploaded evidence against its stored hash.
+### 5. QR-Based Verification
+- Generate QR codes for handover verification.
+- Verify handovers using generated verification tokens.
+- Support manual token verification.
 
-### 6. QR Code Verification
-- Generate QR codes for verification.
-- Secure, time-limited verification tokens.
-- SHA-256 token hashing.
-- One-time-use verification tokens.
-- Manual token verification.
+### 6. Evidence & Integrity Verification
+- Upload image-based handover evidence.
+- Store evidence using Cloudinary.
+- Generate SHA-256 hashes for uploaded evidence.
+- Verify file integrity using cryptographic hashes.
 
-### 7. Dispute Management
-- Raise disputes related to asset handovers.
-- Review and resolve disputes.
-- Maintain dispute status and history.
+### 7. Notifications & Audit Trail
+- Notify employees about handover events.
+- Track important workspace activities.
+- Maintain audit logs for accountability.
 
-### 8. Dashboard & Reporting
-- Dashboard with asset and handover statistics.
-- Notification management.
-- Audit trail for important activities.
+### 8. Dashboard & Reports
+- View total assets and their distribution.
+- Monitor completed and pending handovers.
+- Track open disputes.
+- Visualize handover activity.
 - Generate PDF reports.
-
-### 9. Email Notifications
-- Password reset emails using Resend.
-- Secure password reset workflow with expiring tokens.
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React.js, Vite |
+| Frontend | React.js, Vite, JavaScript |
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
-| Authentication | JWT, bcryptjs |
-| Security | Helmet, CORS, CSRF, Rate Limiting |
-| Validation | Zod |
-| File Storage | Cloudinary, Multer |
+| Authentication | JWT, bcrypt |
+| Security | Helmet, CORS, CSRF Protection, Rate Limiting |
+| File Storage | Cloudinary |
 | Email Service | Resend |
-| Evidence Integrity | SHA-256 |
-| QR Verification | QRCode |
-| PDF Generation | PDFKit |
-| HTTP Client | Axios |
+| QR Verification | QR Code Generation |
+| Integrity Verification | SHA-256 |
+| Reporting | PDF Generation |
+| Deployment | Vercel, Render |
 | Version Control | Git, GitHub |
 
-## 🏗️ Project Architecture
-
-ProofPocket follows a modular client-server architecture.
-
-- **Frontend:** Handles user interaction and communicates with backend APIs.
-- **Backend:** Implements authentication, business logic, validation, authorization, and API endpoints.
-- **Database:** Stores users, organizations, assets, handovers, evidence metadata, disputes, notifications, and audit records.
-- **Cloudinary:** Stores uploaded evidence images.
-- **Resend:** Handles password reset emails.
-
-### Backend Architecture
-
-The backend follows a modular structure separating routes, controllers, services, models, middleware, and validators.
-
-## 📁 Project Structure
+## 🏗️ Project Structure
 
 ```text
 ProofPocket/
@@ -107,18 +133,19 @@ ProofPocket/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   ├── utils/
-│   │   └── validators/
-│   │
-│   ├── .env.example
+│   │   ├── app.js
+│   │   └── server.js
 │   └── package.json
 │
 ├── Frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   └── pages/
-│   │
-│   ├── .env.example
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
 │   └── package.json
+│
+├── screenshots/
 │
 ├── .gitignore
 └── README.md
@@ -128,13 +155,11 @@ ProofPocket/
 
 ### Prerequisites
 
-Make sure you have installed:
-
 - Node.js
 - npm
 - MongoDB Atlas account
 - Cloudinary account
-- Resend account
+- Resend account (for email functionality)
 
 ### 1. Clone the Repository
 
@@ -152,9 +177,7 @@ cd Backend
 npm install
 ```
 
-Create a `.env` file inside the Backend folder using `.env.example` as a reference.
-
-Configure the required environment variables:
+Create a `.env` file inside the `Backend` directory:
 
 ```env
 PORT=5000
@@ -162,31 +185,33 @@ NODE_ENV=development
 
 MONGO_URI=your_mongodb_connection_string
 
-JWT_SECRET=your_strong_jwt_secret
+JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=1d
 COOKIE_EXPIRES_IN=1
 
 CLIENT_URL=http://localhost:5173
 
-CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CSRF_SECRET=your_csrf_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-CSRF_SECRET=your_strong_csrf_secret
-
 RESEND_API_KEY=your_resend_api_key
-MAIL_FROM=your_verified_sender_email
+MAIL_FROM=your_verified_sender
 ```
 
 Start the backend:
 
 ```bash
-npm run dev
+npm start
 ```
 
 Backend runs at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
 ### 3. Frontend Setup
 
@@ -198,7 +223,7 @@ cd Frontend
 npm install
 ```
 
-Create a `.env` file inside the Frontend folder:
+Create a `.env` file inside the `Frontend` directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -212,51 +237,42 @@ npm run dev
 
 Frontend runs at:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
-## 🔐 Security Implementation
+## 🔄 Application Workflow
 
-ProofPocket incorporates multiple security mechanisms:
+1. An administrator registers and creates an organization workspace.
+2. The administrator adds employees to the organization.
+3. Company assets are registered in the asset registry.
+4. An administrator initiates an asset handover to an employee.
+5. A QR verification code is generated for the handover.
+6. Evidence images can be uploaded and their integrity verified.
+7. The administrator confirms the handover.
+8. Asset status and handover records are updated.
+9. Employees receive notifications and can view their handover history.
+10. Administrators monitor operations through the dashboard and reports.
 
-- Password hashing using bcryptjs.
-- JWT authentication with HTTP-only cookies.
-- CSRF token validation.
-- Role-based authorization.
-- Request rate limiting.
-- Input validation using Zod.
-- Secure HTTP headers using Helmet.
-- Organization-level data isolation.
-- Evidence integrity verification using SHA-256.
-- Expiring and single-use QR verification tokens.
-- Secure password reset tokens with expiration.
+## 🔐 Security Considerations
 
-## 🧪 Core Workflows
+- Passwords are hashed before database storage.
+- Authentication uses JWT-based HTTP-only cookies.
+- CSRF protection is implemented for state-changing requests.
+- Role-based authorization restricts protected operations.
+- API rate limiting helps protect authentication endpoints.
+- Evidence integrity is checked using SHA-256 hashing.
+- Sensitive credentials are stored in environment variables.
 
-1. Register an organization and its administrator.
-2. Log in and access the organization dashboard.
-3. Add organizational assets.
-4. Assign assets to employees.
-5. Process employee handover confirmations.
-6. Upload and verify supporting evidence.
-7. Generate and verify QR codes.
-8. Raise and resolve disputes.
-9. Track asset activity through audit logs.
-10. Generate PDF reports.
+## 🚀 Deployment
 
-## 🎯 Project Objective
-
-The primary objective of ProofPocket is to improve transparency, accountability, and traceability in organizational asset management.
-
-By maintaining structured digital records of asset assignments, handovers, evidence, and returns, the system reduces dependence on manual documentation and provides a centralized record of asset-related activities.
-
-## 🔮 Future Scope
-
-- QR code scanning through device cameras.
-- Digital signatures for handover confirmation.
-- Advanced analytics and reporting.
-- Automated reminders for pending handovers.
-- Real-time notifications.
-- Cloud deployment and production monitoring.
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Evidence Storage | Cloudinary |
+| Email Service | Resend |
 
 ## 👨‍💻 Author
 
@@ -264,9 +280,11 @@ By maintaining structured digital records of asset assignments, handovers, evide
 
 B.Tech Computer Science & Engineering
 
-- GitHub: https://github.com/YugMathur05
-- LinkedIn: https://www.linkedin.com/in/yug-mathur-710612381/
+- GitHub: [YugMathur05](https://github.com/YugMathur05)
+- LinkedIn: [Yug Mathur](https://www.linkedin.com/in/yug-mathur-710612381/)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star.
+⭐ If you find this project useful, consider giving it a star!
+
+**ProofPocket – Verified Handovers. Clear Accountability.**
