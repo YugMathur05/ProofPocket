@@ -19,15 +19,10 @@ import reportRoutes from "./routes/report.routes.js";
 
 const app = express();
 
-// ==========================================
-// SECURITY HEADERS
-// ==========================================
+// Trust the reverse proxy used by Render.
+app.set("trust proxy", 1);
 
 app.use(helmet());
-
-// ==========================================
-// CORS CONFIGURATION
-// ==========================================
 
 app.use(
     cors({
@@ -41,10 +36,6 @@ app.use(
     })
 );
 
-// ==========================================
-// REQUEST BODY LIMITS
-// ==========================================
-
 app.use(express.json({
     limit: "1mb"
 }));
@@ -54,21 +45,9 @@ app.use(express.urlencoded({
     limit: "1mb"
 }));
 
-// ==========================================
-// COOKIE PARSER
-// ==========================================
-
 app.use(cookieParser());
 
-// ==========================================
-// CSRF PROTECTION
-// ==========================================
-
 app.use(csrfProtection);
-
-// ==========================================
-// HEALTH CHECK
-// ==========================================
 
 app.get("/", (req, res) => {
     res.status(200).json({
@@ -76,10 +55,6 @@ app.get("/", (req, res) => {
         message: "ProofPocket API is running"
     });
 });
-
-// ==========================================
-// API ROUTES
-// ==========================================
 
 app.use("/api/auth", authRoutes);
 app.use("/api/assets", assetRoutes);
@@ -90,10 +65,6 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/audit-logs", auditLogRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/dashboard", dashboardRoutes);
-
-// ==========================================
-// GLOBAL ERROR HANDLER
-// ==========================================
 
 app.use(errorHandler);
 
